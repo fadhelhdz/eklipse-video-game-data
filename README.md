@@ -51,7 +51,7 @@ They cover rows returned out of order, missing, duplicated, extra, malformed or 
 .venv/Scripts/python video_game_data.py
 ```
 
-By default this reads `Game Thumbnail.csv` and writes `output/enhanced_video_games.csv` and `output/video_game_processing.log`. Run `.venv/Scripts/python video_game_data.py --help` for the options, which include `--input`, `--output`, `--log-file`, `--model` (default `gemini-2.0-flash`), `--batch-size` (default 5) and `--request-delay` (4 seconds between batches, about 15 requests a minute).
+By default this reads `Game Thumbnail.csv` and writes `output/enhanced_video_games.csv` and `output/video_game_processing.log`. Run `.venv/Scripts/python video_game_data.py --help` for the options, which include `--input`, `--output`, `--log-file`, `--model` (default `gemini-3.6-flash`), `--batch-size` (default 5) and `--request-delay` (4 seconds between batches, about 15 requests a minute).
 
 The script exits with 0 when every game is labeled, 1 when the CSV was written but some games are unlabeled, and 2 when it cannot start: for example, when the input file is missing or has no `game_title` column, or `GOOGLE_API_KEY` is not set. Rows without a title and repeated titles are dropped before classification.
 
@@ -66,7 +66,7 @@ The output CSV keeps the input columns and adds:
 
 ## Archived results
 
-`enhanced_video_games.csv` and `video_game_processing.log` in the project root are from runs on 2025-03-30 with the earlier version of the script. That version assigned labels by line position and checked only the number of lines, so these labels may not all belong to the game on their row, and the CSV has no `classification_status` column. They are kept unchanged for reference. New runs write to `output/` and do not overwrite them.
+`enhanced_video_games.csv` and `video_game_processing.log` in the project root are from runs on 2025-03-30 with `gemini-2.0-flash` and the earlier version of the script. That version assigned labels by line position and checked only the number of lines, so these labels may not all belong to the game on their row, and the CSV has no `classification_status` column. They are kept unchanged for reference. New runs write to `output/` and do not overwrite them.
 
 `video_game_data.ipynb` is the original exploratory notebook. It has not been updated; use the script.
 
@@ -79,4 +79,6 @@ Verified on 2026-12-10 on Windows 11 with Python 3.12.13, google-genai 1.8.0, pa
 - Without `GOOGLE_API_KEY`, `.venv/Scripts/python video_game_data.py` printed `error: API key not found. Set GOOGLE_API_KEY in the environment or in a .env file.`, exited with 2 and created no files.
 - With a placeholder key, the module created a `google.genai` client without sending a request.
 
-Gemini itself was not called, so the prompt has not been checked against the live model, and `gemini-2.0-flash` may need to be replaced with a current model through `--model`.
+The default model is `gemini-3.6-flash`. On 2026-12-10, Google's [deprecations page](https://ai.google.dev/gemini-api/docs/deprecations) listed it as stable with no shutdown date, and as the replacement for `gemini-2.0-flash`, which was shut down on June 1, 2026. Pass `--model` to use another model.
+
+Gemini itself was not called, so the prompt has not been checked against the live model.

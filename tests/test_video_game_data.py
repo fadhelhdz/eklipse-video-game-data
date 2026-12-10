@@ -26,9 +26,11 @@ class FakeClient:
     def __init__(self, *steps):
         self.steps = list(steps)
         self.prompts = []
+        self.models_used = []
         self.models = SimpleNamespace(generate_content=self._generate_content)
 
     def _generate_content(self, model, contents):
+        self.models_used.append(model)
         self.prompts.append(contents)
         if not self.steps:
             raise AssertionError("unexpected extra request")
@@ -275,6 +277,7 @@ class CsvOutputTests(unittest.TestCase):
         self.addCleanup(vgd.configure_logging, None)
 
         self.assertEqual(code, 0)
+        self.assertEqual(client.models_used, ["gemini-3.6-flash"])
         saved = pd.read_csv(output)
         self.assertEqual(list(saved["game_title"]), ["Balatro", "NHL 25"])
         self.assertEqual(list(saved["player_mode"]), ["Both", "Multiplayer"])

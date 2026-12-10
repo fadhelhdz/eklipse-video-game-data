@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_INPUT = "Game Thumbnail.csv"
 DEFAULT_OUTPUT = "output/enhanced_video_games.csv"
 DEFAULT_LOG = "output/video_game_processing.log"
-DEFAULT_MODEL = "gemini-2.0-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 
 LABEL_COLUMNS = ["genre", "short_description", "player_mode"]
 STATUS_COLUMN = "classification_status"
