@@ -23,8 +23,8 @@ A row is accepted only when its identifier was in the request, its title matches
 Python 3.10 or newer is required. These are the commands verified on Windows with [uv](https://docs.astral.sh/uv/) in Git Bash:
 
 ```bash
-git clone https://github.com/fadhelhdz/eklipse_video_game_data.git
-cd eklipse_video_game_data
+git clone https://github.com/fadhelhdz/eklipse-video-game-data.git
+cd eklipse-video-game-data
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 ```
